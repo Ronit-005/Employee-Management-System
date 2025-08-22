@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import React, { useState } from 'react'
 import { Search, Plus, Filter, MoreHorizontal, Mail, Phone } from 'lucide-react'
 
 const employees = [
