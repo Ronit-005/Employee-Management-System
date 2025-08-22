@@ -1,0 +1,52 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --brand: 139 92 246;
+  --brand-foreground: 255 255 255;
+  --surface: 15 23 42;
+  --surface-foreground: 248 250 252;
+}
+
+.dark {
+  --brand: 139 92 246;
+  --brand-foreground: 255 255 255;
+  --surface: 11 15 25;
+  --surface-foreground: 248 250 252;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1, "tnum" 1;
+  }
+  
+  .dark body {
+    @apply bg-dark-surface text-slate-50;
+  }
+}
+
+@layer components {
+  .data-table-compact {
+    @apply text-xs;
+  }
+  
+  .data-table-comfortable {
+    @apply text-sm;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  .font-tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
