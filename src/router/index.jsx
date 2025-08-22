@@ -4,7 +4,7 @@ import DashboardLayout from '@/layouts/DashboardLayout'
 import AuthLayout from '@/layouts/AuthLayout'
 
 // Lazy load pages
-import { lazy, Suspense } from 'react'
+import React, { lazy, Suspense } from 'react'
 
 const LoginPage = lazy(() => import('@/pages/auth/Login'))
 const DashboardPage = lazy(() => import('@/pages/dashboard/Overview'))

@@ -14,6 +14,9 @@ export default {
         'tnum': ['tnum'],
       },
       colors: {
+        border: 'hsl(var(--border))',
+        background: 'hsl(var(--background))',
+        foreground: 'hsl(var(--foreground))',
         brand: {
           50: '#f5f3ff',
           100: '#ede9fe',

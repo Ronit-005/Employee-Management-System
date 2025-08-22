@@ -7,6 +7,9 @@
   --brand-foreground: 255 255 255;
   --surface: 15 23 42;
   --surface-foreground: 248 250 252;
+  --border: 226 232 240;
+  --background: 248 250 252;
+  --foreground: 15 23 42;
 }
 
 .dark {
@@ -14,6 +17,9 @@
   --brand-foreground: 255 255 255;
   --surface: 11 15 25;
   --surface-foreground: 248 250 252;
+  --border: 51 65 85;
+  --background: 11 15 25;
+  --foreground: 248 250 252;
 }
 
 @layer base {
