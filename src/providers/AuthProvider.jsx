@@ -27,21 +27,29 @@ export function AuthProvider({ children }) {
   }, [])
 
   const login = async (email, password) => {
+    setIsLoading(true)
     try {
       // Mock authentication - in real app this would call an API
-      const mockUser = {
-        id: 'u_admin',
-        email: email,
-        displayName: 'Admin User',
-        roleIds: ['r_admin'],
-        permissions: ['*'], // Full permissions for admin
+      // For demo purposes, accept admin@example.com with password123
+      if (email === 'admin@example.com' && password === 'password123') {
+        const mockUser = {
+          id: 'u_admin',
+          email: email,
+          displayName: 'Admin User',
+          roleIds: ['r_admin'],
+          permissions: ['*'], // Full permissions for admin
+        }
+
+        setUser(mockUser)
+        localStorage.setItem('auth-user', JSON.stringify(mockUser))
+        setIsLoading(false)
+        return mockUser
+      } else {
+        throw new Error('Invalid email or password')
       }
-      
-      setUser(mockUser)
-      localStorage.setItem('auth-user', JSON.stringify(mockUser))
-      return { success: true }
     } catch (error) {
-      return { success: false, error: error.message }
+      setIsLoading(false)
+      throw error
     }
   }
 

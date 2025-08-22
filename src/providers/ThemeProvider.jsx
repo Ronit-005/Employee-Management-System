@@ -27,9 +27,14 @@ export function ThemeProvider({ children, defaultTheme = 'dark', ...props }) {
     localStorage.setItem('theme', theme)
   }, [theme])
 
+  const toggleTheme = () => {
+    setTheme(prevTheme => prevTheme === 'dark' ? 'light' : 'dark')
+  }
+
   const value = {
     theme,
     setTheme,
+    toggleTheme,
   }
 
   return (
